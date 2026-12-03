@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-02T06:38+01:00",
+ "updated_at": "2026-12-03T06:39+01:00",
  "source": "Meta Ads · compte UNPI 69 (act_997654456068162) · campagne UNPI69_P1_Trafic_LP",
  "launch_date": "2026-11-18",
  "objective": "Visites des pages (jusqu'au 30/11), puis demandes d'adhésion",
@@ -80,6 +80,15 @@
    "link_clicks": 207,
    "lpv": 137,
    "leads": 0
+  },
+  {
+   "date": "2026-12-02",
+   "spend": 61.47,
+   "impressions": 17819,
+   "reach": 12827,
+   "link_clicks": 169,
+   "lpv": 109,
+   "leads": 0
   }
  ],
  "themes": [
@@ -88,10 +97,10 @@
    "name": "Conseil syndical",
    "target": "45-64 ans",
    "daily_budget": 20.0,
-   "spend": 84.88,
-   "impressions": 21734,
-   "link_clicks": 282,
-   "lpv": 204,
+   "spend": 96.32,
+   "impressions": 25148,
+   "link_clicks": 311,
+   "lpv": 225,
    "leads": 0,
    "crea": "ad_120249499791730426"
   },
@@ -100,22 +109,22 @@
    "name": "Nouveaux propriétaires",
    "target": "25-45 ans",
    "daily_budget": 22.0,
-   "spend": 92.57,
-   "impressions": 27364,
-   "link_clicks": 326,
-   "lpv": 221,
+   "spend": 104.49,
+   "impressions": 30952,
+   "link_clicks": 363,
+   "lpv": 244,
    "leads": 0,
-   "crea": "ad_120249499276530426"
+   "crea": "ad_120249502149170426"
   },
   {
    "code": "PPL3",
    "name": "Protection du patrimoine",
    "target": "45-64 ans",
    "daily_budget": 20.0,
-   "spend": 78.19,
-   "impressions": 24023,
-   "link_clicks": 275,
-   "lpv": 206,
+   "spend": 90.78,
+   "impressions": 27781,
+   "link_clicks": 313,
+   "lpv": 226,
    "leads": 0,
    "crea": "ad_120249504622070426"
   },
@@ -124,10 +133,10 @@
    "name": "Rénovation énergétique",
    "target": "25-45 ans",
    "daily_budget": 18.0,
-   "spend": 69.98,
-   "impressions": 18686,
-   "link_clicks": 221,
-   "lpv": 144,
+   "spend": 83.37,
+   "impressions": 22228,
+   "link_clicks": 257,
+   "lpv": 164,
    "leads": 0,
    "crea": "ad_120249499617260426"
   },
@@ -136,10 +145,10 @@
    "name": "Revenus locatifs",
    "target": "45-64 ans",
    "daily_budget": 20.0,
-   "spend": 81.79,
-   "impressions": 20081,
-   "link_clicks": 274,
-   "lpv": 195,
+   "spend": 93.92,
+   "impressions": 23598,
+   "link_clicks": 303,
+   "lpv": 220,
    "leads": 0,
    "crea": "ad_120249504748480426"
   }
@@ -149,10 +158,10 @@
    "name": "PPL1 · Conseil syndical",
    "ad_id": "120249499791730426",
    "theme": "PPL1",
-   "spend": 84.88,
-   "impressions": 21734,
-   "link_clicks": 282,
-   "lpv": 204,
+   "spend": 96.32,
+   "impressions": 25148,
+   "link_clicks": 311,
+   "lpv": 225,
    "leads": 0,
    "crea": "ad_120249499791730426"
   },
@@ -160,10 +169,10 @@
    "name": "PPL5 · Revenus locatifs",
    "ad_id": "120249504748480426",
    "theme": "PPL5",
-   "spend": 81.79,
-   "impressions": 20081,
-   "link_clicks": 274,
-   "lpv": 195,
+   "spend": 93.92,
+   "impressions": 23598,
+   "link_clicks": 303,
+   "lpv": 220,
    "leads": 0,
    "crea": "ad_120249504748480426"
   },
@@ -171,10 +180,10 @@
    "name": "PPL3 · Protection du patrimoine",
    "ad_id": "120249504622070426",
    "theme": "PPL3",
-   "spend": 78.19,
-   "impressions": 24023,
-   "link_clicks": 275,
-   "lpv": 206,
+   "spend": 90.78,
+   "impressions": 27781,
+   "link_clicks": 313,
+   "lpv": 226,
    "leads": 0,
    "crea": "ad_120249504622070426"
   },
@@ -182,12 +191,23 @@
    "name": "PPL4 · Rénovation énergétique",
    "ad_id": "120249499617260426",
    "theme": "PPL4",
-   "spend": 69.98,
-   "impressions": 18686,
-   "link_clicks": 221,
-   "lpv": 144,
+   "spend": 83.37,
+   "impressions": 22228,
+   "link_clicks": 257,
+   "lpv": 164,
    "leads": 0,
    "crea": "ad_120249499617260426"
+  },
+  {
+   "name": "PPL2 · variante 4",
+   "ad_id": "120249502149170426",
+   "theme": "PPL2",
+   "spend": 27.86,
+   "impressions": 8964,
+   "link_clicks": 95,
+   "lpv": 64,
+   "leads": 0,
+   "crea": "ad_120249502149170426"
   },
   {
    "name": "PPL2 · Nouveaux propriétaires (principale)",
@@ -210,17 +230,6 @@
    "lpv": 44,
    "leads": 0,
    "crea": "ad_120249502149210426"
-  },
-  {
-   "name": "PPL2 · variante 4",
-   "ad_id": "120249502149170426",
-   "theme": "PPL2",
-   "spend": 15.94,
-   "impressions": 5376,
-   "link_clicks": 58,
-   "lpv": 41,
-   "leads": 0,
-   "crea": "ad_120249502149170426"
   },
   {
    "name": "PPL2 · variante 2",
@@ -259,31 +268,31 @@
  "ages": [
   {
    "age": "25-34",
-   "spend": 75.1,
-   "impressions": 21495,
-   "link_clicks": 244,
-   "lpv": 162
+   "spend": 86.03,
+   "impressions": 24459,
+   "link_clicks": 268,
+   "lpv": 176
   },
   {
    "age": "35-44",
-   "spend": 80.38,
-   "impressions": 22308,
-   "link_clicks": 278,
-   "lpv": 187
+   "spend": 93.5,
+   "impressions": 26130,
+   "link_clicks": 326,
+   "lpv": 215
   },
   {
    "age": "45-54",
-   "spend": 75.2,
-   "impressions": 21234,
-   "link_clicks": 220,
-   "lpv": 145
+   "spend": 91.9,
+   "impressions": 26297,
+   "link_clicks": 261,
+   "lpv": 174
   },
   {
    "age": "55-64",
-   "spend": 108.6,
-   "impressions": 28449,
-   "link_clicks": 378,
-   "lpv": 274
+   "spend": 129.32,
+   "impressions": 34419,
+   "link_clicks": 434,
+   "lpv": 312
   },
   {
    "age": "65+",
@@ -296,24 +305,24 @@
  "platforms": [
   {
    "platform": "Facebook",
-   "spend": 225.54,
-   "impressions": 56778,
-   "link_clicks": 820,
-   "lpv": 593
+   "spend": 264.73,
+   "impressions": 68701,
+   "link_clicks": 923,
+   "lpv": 654
   },
   {
    "platform": "Instagram",
-   "spend": 173.5,
-   "impressions": 34677,
-   "link_clicks": 480,
-   "lpv": 360
+   "spend": 195.23,
+   "impressions": 39476,
+   "link_clicks": 542,
+   "lpv": 407
   },
   {
    "platform": "Audience Network",
-   "spend": 8.37,
-   "impressions": 20433,
-   "link_clicks": 78,
-   "lpv": 17
+   "spend": 8.92,
+   "impressions": 21530,
+   "link_clicks": 82,
+   "lpv": 18
   }
  ],
  "benchmark": {
