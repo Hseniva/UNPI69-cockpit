@@ -200,7 +200,6 @@ details.more>h2:first-of-type,details.more>.inner>h2:first-child{margin-top:32px
 
   <h2>Points à discuter</h2>
   <div class="grid" style="gap:16px">
-    <div class="alert red"><span class="ic">!</span><div><b id="al-age-t">—</b><span id="al-age">—</span></div></div>
     <div class="alert warn"><span class="ic">€</span><div><b>Rythme de dépense trop lent pour la Phase 1</b><span id="al-pace">—</span></div></div>
     <div class="alert warn"><span class="ic">≠</span><div><b>GA4 ne voit qu'une partie du trafic Meta</b>Sur 28 jours, GA4 compte 11 vues de la page PPL1 alors que Meta mesure 52 visites sur 2 jours. Hypothèse : GA4 ne compte que les visiteurs qui acceptent les cookies de mesure d'audience. À vérifier avant le passage en objectif leads.</div></div>
     <div class="alert info"><span class="ic">i</span><div><b>CPM bien en dessous du marché</b><span id="al-cpm">—</span></div></div>
@@ -477,7 +476,6 @@ details.more>h2:first-of-type,details.more>.inner>h2:first-child{margin-top:32px
     <thead><tr><th class="wrap">Action</th><th>Qui</th><th>Échéance</th><th>Statut</th></tr></thead>
     <tbody>
       <tr><td class="wrap">Valider le budget quotidien Meta pour consommer la Phase 1 (50 €/jour aujourd'hui)</td><td>UNPI</td><td>Réunion du 20/11</td><td><span class="pill p-red">Décision attendue</span></td></tr>
-      <tr><td class="wrap">Recentrer l'âge des ensembles « 45 ans et + » (aujourd'hui ouverts aux 65 ans et +)</td><td>UNPI + WFF</td><td>Réunion du 20/11</td><td><span class="pill p-red">Décision attendue</span></td></tr>
       <tr><td class="wrap">Ajouter les paramètres UTM sur les 10 annonces Meta</td><td>WFF</td><td>21/11</td><td><span class="pill p-warn">En cours</span></td></tr>
       <tr><td class="wrap">Vérifier l'écart de visites entre Meta et GA4 (consentement cookies)</td><td>WFF</td><td>27/11</td><td><span class="pill p-warn">À faire</span></td></tr>
       <tr><td class="wrap">Passer la campagne Meta en objectif demandes d'adhésion</td><td>WFF</td><td>30/11</td><td><span class="pill p-blue">Planifié</span></td></tr>
@@ -598,11 +596,6 @@ function renderMeta(m){
   const left=Math.round((end-lastAll)/864e5); const proj=allSpend+left*b.daily_total;
   set('bud-note',`Budget quotidien actuel : ${EUR0(b.daily_total)} sur les 5 thématiques (campagne demandes). À ce rythme, environ ${EUR0(Math.round(proj/100)*100)} seront dépensés au 31/12.`);
   set('al-pace',`À ${EUR0(b.daily_total)} par jour, Meta dépensera environ ${EUR0(Math.round(proj/100)*100)} d'ici le 31/12, sur ~${EUR0(b.phase1_meta)} prévus. Le budget quotidien est à décider avec l'UNPI.`);
-  // age alert
-  const a65=m.ages.find(a=>a.age==='65+'), aT=sum(m.ages,'spend');
-  const share=a65?a65.spend/aT*100:0;
-  set('al-age-t',`${fr.format(',.0f')(share)} % du budget va aux 65 ans et +`);
-  set('al-age',`Les ensembles « 45 ans et + » ne sont pas plafonnés à 65 ans : ${EUR(a65.spend)} et ${INT(a65.lpv)} visites sur les 65 ans et +. Le plan vise les 25-45 et 45-65 ans pour rajeunir la base.`);
   set('al-cpm',`${EUR(t.cpm)} pour 1 000 impressions, contre ~${EUR0(m.benchmark.cpm_fr)} en moyenne sur Meta en France (${m.benchmark.source}). Les CPM montent en général en fin d'année : à surveiller.`);
   renderMedia(m);
 }
@@ -710,7 +703,7 @@ function drawAge(m){
   const x=d3.scaleLinear().domain([0,d3.max(rows,r=>r.spend)]).range([0,W-mg.l-mg.r]);
   const g=svg.selectAll('g').data(rows).join('g').attr('transform',(r,i)=>`translate(0,${mg.t+i*(bh+gap)})`);
   g.append('text').attr('x',0).attr('y',bh/2+4).text(r=>r.age);
-  g.append('rect').attr('x',mg.l).attr('width',r=>Math.max(2,x(r.spend))).attr('height',bh).attr('rx',4).style('fill',r=>r.age==='65+'?'#D62053':'#2E5EAA');
+  g.append('rect').attr('x',mg.l).attr('width',r=>Math.max(2,x(r.spend))).attr('height',bh).attr('rx',4).style('fill','#2E5EAA');
   g.append('text').attr('x',r=>mg.l+x(r.spend)+8).attr('y',bh/2+4).style('fill','#1C2433').text(r=>`${EUR(r.spend)} · ${fr.format(',.0f')(r.spend/tot*100)} %`);
 }
 
