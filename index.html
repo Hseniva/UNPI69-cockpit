@@ -114,6 +114,13 @@ tr.tot td{font-weight:700;background:#F7F9FC}
 .src{font-size:11px;color:var(--muted);font-family:var(--mono);margin-top:10px}
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;border:0;border-radius:8px;padding:9px 14px;font:600 13px var(--font);cursor:pointer}
 .btn:disabled{opacity:.6;cursor:default}
+.range{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin:-12px 0 24px}
+.range label{font-size:12px;font-weight:600;color:var(--muted)}
+.range input[type=date]{padding:7px 10px;border:1.5px solid var(--border);border-radius:8px;font:inherit;font-size:13px;color:var(--text);background:#fff}
+.range .chips{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.range .chip{background:#fff;color:var(--blue);border:1.5px solid var(--border);border-radius:999px;padding:6px 12px;font:600 12px var(--font);cursor:pointer}
+.range .chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.range .rinfo{font-size:12px;color:var(--muted);flex-basis:100%}
 .btn.ghost{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}
 ul.clean{padding-left:18px;display:flex;flex-direction:column;gap:10px}
 .score{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
@@ -285,8 +292,19 @@ details.more>h2:first-of-type,details.more>.inner>h2:first-child{margin-top:32px
 <section class="pane" id="media">
   <div class="eyebrow">Data média</div>
   <h1>Performance Meta Ads</h1>
-  <p class="lead">Campagne UNPI69_P1_Trafic_LP, depuis le lancement. Google Ads s'ajoutera ici à partir du 3 décembre.</p>
+  <p class="lead">Campagne UNPI69_P1_Trafic_LP. Choisissez une période : chiffres, graphiques et tableaux se mettent à jour ensemble. Google Ads s'ajoutera ici à partir du 3 décembre.</p>
   <div class="fresh" id="md-fresh">—</div>
+  <div class="range" id="md-range" hidden>
+    <label for="rg-from">Du</label><input type="date" id="rg-from">
+    <label for="rg-to">au</label><input type="date" id="rg-to">
+    <div class="chips">
+      <button type="button" class="chip" data-p="7">7 derniers jours</button>
+      <button type="button" class="chip" data-p="14">14 derniers jours</button>
+      <button type="button" class="chip" data-p="30">30 derniers jours</button>
+      <button type="button" class="chip on" data-p="all">Depuis le lancement</button>
+    </div>
+    <div class="rinfo" id="rg-info"></div>
+  </div>
 
   <div class="grid g5">
     <div class="card kpi"><div class="l">Dépense</div><div class="v" id="md-spend">—</div><div class="s" id="md-spend-s">—</div></div>
@@ -515,11 +533,12 @@ document.getElementById('tabs').addEventListener('click',e=>{
   if(b.dataset.t==='media') drawCharts();
   window.scrollTo({top:0});
 });
-let META=null;
+let META=null, SERIES=null, VIEW=null;
 
 async function boot(){
   try{ META=await (await fetch('data/meta.json',{cache:'no-store'})).json(); renderMeta(META);}catch(e){console.error(e);}
   try{ const g=await (await fetch('data/ga4.json',{cache:'no-store'})).json(); renderGA4Snapshot(g);}catch(e){console.error(e);}
+  try{ SERIES=await (await fetch('data/series.json',{cache:'no-store'})).json(); initRange();}catch(e){console.error(e);}
   try{ const L=await (await fetch('data/leads.json',{cache:'no-store'})).json(); renderLeads(L);}catch(e){console.error(e);}
   try{ const c=await (await fetch('data/creatives.json',{cache:'no-store'})).json(); renderCreas(META,c);}catch(e){console.error(e);}
 }
@@ -558,7 +577,11 @@ function renderMeta(m){
   set('al-age-t',`${fr.format(',.0f')(share)} % du budget va aux 65 ans et +`);
   set('al-age',`Les ensembles « 45 ans et + » ne sont pas plafonnés à 65 ans : ${EUR(a65.spend)} et ${INT(a65.lpv)} visites sur les 65 ans et +. Le plan vise les 25-45 et 45-65 ans pour rajeunir la base.`);
   set('al-cpm',`${EUR(t.cpm)} pour 1 000 impressions, contre ~${EUR0(m.benchmark.cpm_fr)} en moyenne sur Meta en France (${m.benchmark.source}). Les CPM montent en général en fin d'année : à surveiller.`);
-  // media KPIs
+  renderMedia(m);
+}
+
+function renderMedia(m){
+  const t=totals(m), b=META.budget, pct=t.spend/b.phase1_meta*100;
   set('md-spend',EUR(t.spend)); set('md-spend-s',`${DEC1(pct)} % du budget Meta Phase 1`);
   set('md-impr',INT(t.impressions)); set('md-reach','Personnes touchées (max/jour) : '+INT(t.reach));
   set('md-clicks',INT(t.link_clicks)); set('md-cpc','Coût par clic : '+EUR(t.cpc)+' · '+PCT(t.ctr));
@@ -575,10 +598,61 @@ function renderMeta(m){
   // platforms
   const tp=document.querySelector('#tb-plat tbody'); tp.replaceChildren();
   m.platforms.forEach(r=>tp.appendChild(row([r.platform,EUR(r.spend),INT(r.impressions),INT(r.link_clicks),INT(r.lpv),EUR(r.spend/r.impressions*1000)])));
+  if(document.getElementById('media').classList.contains('on')) drawCharts();
+}
+
+// ---------- Période (Data média) ----------
+function inRange(r,f,t){return r.date>=f&&r.date<=t;}
+function aggBy(rows,key,base){
+  const map=new Map();
+  rows.forEach(r=>{const k=r[key]; if(!map.has(k)) map.set(k,{...(base?base(r):{}),[key]:k,spend:0,impressions:0,link_clicks:0,lpv:0,leads:0});
+    const o=map.get(k); ['spend','impressions','link_clicks','lpv','leads'].forEach(x=>o[x]+=(+r[x]||0));});
+  return [...map.values()];
+}
+function viewFor(f,t){
+  const S=SERIES, m=META;
+  const themes=aggBy(S.themes.filter(r=>inRange(r,f,t)),'code');
+  const themesV=m.themes.map(th=>({...th,...(themes.find(x=>x.code===th.code)||{spend:0,impressions:0,link_clicks:0,lpv:0,leads:0})}));
+  const adsA=aggBy(S.ads.filter(r=>inRange(r,f,t)),'ad_id',r=>({ad_name:r.ad_name,theme:r.theme}));
+  const adsV=adsA.map(a=>{const ref=m.ads.find(x=>x.ad_id===a.ad_id);return {...(ref||{}),...a,name:ref?ref.name:a.ad_name};}).filter(a=>a.impressions>0).sort((a,b)=>b.spend-a.spend);
+  const ageOrder=['18-24','25-34','35-44','45-54','55-64','65+'];
+  const agesV=aggBy(S.ages.filter(r=>inRange(r,f,t)),'age').sort((a,b)=>ageOrder.indexOf(a.age)-ageOrder.indexOf(b.age));
+  const platV=aggBy(S.platforms.filter(r=>inRange(r,f,t)),'platform').filter(p=>p.impressions>0).sort((a,b)=>b.spend-a.spend);
+  return {...m,daily:S.daily.filter(r=>inRange(r,f,t)),themes:themesV,ads:adsV,ages:agesV,platforms:platV};
+}
+function fmtD(d){return d3.utcFormat('%d/%m/%Y')(dParse(d));}
+function applyRange(){
+  const f=$('rg-from').value, t=$('rg-to').value; if(!f||!t) return;
+  if(f>t){ set('rg-info','La date de début doit être avant la date de fin.'); return; }
+  VIEW=viewFor(f,t);
+  const n=VIEW.daily.length;
+  set('rg-info', n ? `Du ${fmtD(f)} au ${fmtD(t)} · ${n} jour${n>1?'s':''} avec diffusion` : `Aucune diffusion entre le ${fmtD(f)} et le ${fmtD(t)}.`);
+  if(n) renderMedia(VIEW); else clearMedia();
+}
+function clearMedia(){
+  ['md-spend','md-impr','md-clicks','md-lpv','md-cpm'].forEach(id=>set(id,'—'));
+  ['md-spend-s','md-reach','md-cpc','md-cpv','md-cpm-s'].forEach(id=>set(id,''));
+  ['#tb-themes','#tb-ads','#tb-plat'].forEach(q=>document.querySelector(q+' tbody').replaceChildren());
+  VIEW={...META,daily:[],ages:[]}; ['ch-daily','ch-age'].forEach(id=>$(id).querySelectorAll('svg').forEach(s=>s.remove()));
+}
+function initRange(){
+  const d=SERIES.daily; if(!d.length) return;
+  const min=META.launch_date||d[0].date, max=d[d.length-1].date;
+  ['rg-from','rg-to'].forEach(id=>{$(id).min=min;$(id).max=max;});
+  $('rg-from').value=min; $('rg-to').value=max; $('md-range').hidden=false;
+  const chips=[...document.querySelectorAll('#md-range .chip')];
+  chips.forEach(c=>c.addEventListener('click',()=>{
+    chips.forEach(x=>x.classList.toggle('on',x===c));
+    if(c.dataset.p==='all'){ $('rg-from').value=min; }
+    else { const s=new Date(dParse(max)); s.setUTCDate(s.getUTCDate()-(+c.dataset.p-1)); const iso=s.toISOString().slice(0,10); $('rg-from').value=iso<min?min:iso; }
+    $('rg-to').value=max; applyRange();
+  }));
+  ['rg-from','rg-to'].forEach(id=>$(id).addEventListener('change',()=>{chips.forEach(x=>x.classList.remove('on')); applyRange();}));
+  applyRange();
 }
 
 // ---------- Charts ----------
-function drawCharts(){ if(!META) return; drawDaily(META); drawAge(META); }
+function drawCharts(){ const v=VIEW||META; if(!v) return; drawDaily(v); drawAge(v); }
 window.addEventListener('resize',()=>{ if(document.getElementById('media').classList.contains('on')) drawCharts(); });
 function tipOn(el){let t=el.querySelector('.tip');if(!t){t=document.createElement('div');t.className='tip';t.hidden=true;el.appendChild(t);}return t;}
 function drawDaily(m){
