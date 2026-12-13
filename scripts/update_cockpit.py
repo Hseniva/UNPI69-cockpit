@@ -12,10 +12,14 @@ RAW_DIR holds the outputs of the Avinesh_Ads connector, pasted as returned
 (several JSON objects one after the other are fine; "other_actions" may be
 left out):
   daily.json      get_performance level=campaign, daily=true, since launch
+                  (all campaigns: the traffic campaign feeds the main views,
+                  the leads campaign feeds "leads_campaign")
   ads.json        get_performance level=ad, since launch
-  ages.json       get_performance level=account, breakdown=age
-  platforms.json  get_performance level=account, breakdown=publisher_platform
-  adsets.json     list_adsets (campaign UNPI69_P1_Trafic_LP)
+  ages.json       get_performance level=campaign, breakdown=age
+  platforms.json  get_performance level=campaign, breakdown=publisher_platform
+                  (only the traffic campaign rows are used, so cost per
+                  visit is not mixed with instant-form spend)
+  adsets.json     list_adsets (whole account, both campaigns)
   ads_list.json   list_ads
 Creative files are the saved outputs of get_ad_creative (JSON with images
 in base64).
@@ -26,7 +30,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 CREA = os.path.join(ROOT, "assets", "crea")
 INDEX = os.path.join(DATA, "creative_index.json")
-CAMPAIGN_ID = "120249499276520426"
+CAMPAIGN_ID = "120249499276520426"          # UNPI69_P1_Trafic_LP (visites, en pause depuis le 11/12)
+LEADS_CAMPAIGN_ID = "120249913099330426"    # UNPI69_P1_LEADS_CONVERSIONS (demandes, depuis le 11/12)
 THEMES = {
     "PPL1": "Conseil syndical",
     "PPL2": "Nouveaux propriétaires",
@@ -204,6 +209,8 @@ def cmd_build(args):
 
     ages = []
     for o in load_objects(os.path.join(raw, "ages.json")):
+        if o.get("campaign_id", CAMPAIGN_ID) != CAMPAIGN_ID:
+            continue
         if (o.get("age") or "").lower() == "unknown":
             continue
         m = metrics(o)
@@ -212,6 +219,8 @@ def cmd_build(args):
 
     platforms = []
     for o in load_objects(os.path.join(raw, "platforms.json")):
+        if o.get("campaign_id", CAMPAIGN_ID) != CAMPAIGN_ID:
+            continue
         m = metrics(o)
         p = o.get("publisher_platform") or o.get("platform") or ""
         platforms.append({"platform": PLATFORM_NAMES.get(p, p.title()), **{k: m[k] for k in ["spend", "impressions", "link_clicks", "lpv"]}})
@@ -222,10 +231,36 @@ def cmd_build(args):
         budget["daily_total"] = round(sum(v["daily_budget"] for v in adsets.values()
                                           if v["status"] in (None, "ACTIVE")), 2)
 
+    # leads campaign (instant form), kept apart so cost per visit stays a traffic metric
+    lc_daily = []
+    for o in load_objects(os.path.join(raw, "daily.json")):
+        if o.get("campaign_id") != LEADS_CAMPAIGN_ID:
+            continue
+        r = {"date": o.get("date_start") or o.get("date"), **metrics(o)}
+        lc_daily.append({k: r[k] for k in ["date", "spend", "impressions", "link_clicks", "leads"]})
+    lc_daily.sort(key=lambda r: r["date"])
+    lc_themes = []
+    lc_ads = [o for o in load_objects(os.path.join(raw, "ads.json")) if o.get("campaign_id") == LEADS_CAMPAIGN_ID]
+    for code, name in THEMES.items():
+        rows = [o for o in lc_ads if (theme_of(o.get("adset_name")) or theme_of(o.get("ad_name"))) == code]
+        tot = {k: sum(metrics(o)[k] for o in rows) for k in ["spend", "impressions", "link_clicks", "leads"]}
+        tot["spend"] = round(tot["spend"], 2)
+        lc_themes.append({"code": code, "name": name, **tot})
+    lc_budget = 0
+    for s in load_objects(os.path.join(raw, "adsets.json")):
+        if s.get("campaign_id") == LEADS_CAMPAIGN_ID and (s.get("effective_status") or s.get("status")) in (None, "ACTIVE"):
+            lc_budget += num(s.get("daily_budget")) / 100
+    leads_campaign = old.get("leads_campaign")
+    if lc_daily:
+        leads_campaign = {"name": "UNPI69_P1_LEADS_CONVERSIONS", "start": "2026-12-11",
+                          "daily_budget": round(lc_budget, 2), "daily": lc_daily, "themes": lc_themes}
+        budget["daily_total"] = round(budget.get("daily_total", 0) + lc_budget, 2)
+
     meta = {**old,
             "updated_at": dt.datetime.now(dt.timezone(dt.timedelta(hours=1))).isoformat(timespec="minutes"),
             "budget": budget, "daily": daily, "themes": themes, "ads": ads,
-            "ages": ages or old.get("ages", []), "platforms": platforms or old.get("platforms", [])}
+            "ages": ages or old.get("ages", []), "platforms": platforms or old.get("platforms", []),
+            **({"leads_campaign": leads_campaign} if leads_campaign else {})}
     json.dump(meta, open(os.path.join(DATA, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     # creatives.json: theme keys (legacy ppl1..ppl5) + every ad with a cached visual
@@ -249,6 +284,9 @@ def cmd_build(args):
           f"{t['spend']:.2f} €, {t['impressions']} impressions, {t['link_clicks']} clics, "
           f"{t['lpv']} visites, {t['leads']} leads")
     print(f"{len(ads)} annonces, {len(gallery)} avec visuel, {len(saved)} visuel(s) ajouté(s)")
+    if leads_campaign:
+        ls = sum(r["spend"] for r in leads_campaign["daily"]); ll = sum(r["leads"] for r in leads_campaign["daily"])
+        print(f"Campagne leads : {ls:.2f} €, {ll} demandes, budget {leads_campaign['daily_budget']:.0f} €/jour")
 
 
 def main():

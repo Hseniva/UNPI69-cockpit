@@ -1,11 +1,11 @@
 {
- "updated_at": "2026-12-12T06:37+01:00",
+ "updated_at": "2026-12-13T15:41+01:00",
  "source": "Meta Ads · compte UNPI 69 (act_997654456068162) · campagne UNPI69_P1_Trafic_LP",
  "launch_date": "2026-11-18",
  "objective": "Visites des pages (jusqu'au 30/11), puis demandes d'adhésion",
  "budget": {
   "phase1_meta": 7300,
-  "daily_total": 0,
+  "daily_total": 230.0,
   "end_date": "2026-12-31"
  },
  "daily": [
@@ -164,9 +164,9 @@
   },
   {
    "date": "2026-12-11",
-   "spend": 42.44,
-   "impressions": 7985,
-   "reach": 5655,
+   "spend": 42.45,
+   "impressions": 7988,
+   "reach": 5658,
    "link_clicks": 125,
    "lpv": 95,
    "leads": 0
@@ -191,7 +191,7 @@
    "target": "25-45 ans",
    "daily_budget": 40.0,
    "spend": 182.69,
-   "impressions": 55176,
+   "impressions": 55177,
    "link_clicks": 618,
    "lpv": 417,
    "leads": 0,
@@ -203,7 +203,7 @@
    "target": "45-64 ans",
    "daily_budget": 40.0,
    "spend": 174.3,
-   "impressions": 50314,
+   "impressions": 50315,
    "link_clicks": 544,
    "lpv": 374,
    "leads": 0,
@@ -214,8 +214,8 @@
    "name": "Rénovation énergétique",
    "target": "25-45 ans",
    "daily_budget": 35.0,
-   "spend": 151.07,
-   "impressions": 40219,
+   "spend": 151.08,
+   "impressions": 40220,
    "link_clicks": 450,
    "lpv": 306,
    "leads": 0,
@@ -262,7 +262,7 @@
    "ad_id": "120249504622070426",
    "theme": "PPL3",
    "spend": 174.3,
-   "impressions": 50314,
+   "impressions": 50315,
    "link_clicks": 544,
    "lpv": 374,
    "leads": 0,
@@ -272,8 +272,8 @@
    "name": "PPL4 · Rénovation énergétique",
    "ad_id": "120249499617260426",
    "theme": "PPL4",
-   "spend": 151.07,
-   "impressions": 40219,
+   "spend": 151.08,
+   "impressions": 40220,
    "link_clicks": 450,
    "lpv": 306,
    "leads": 0,
@@ -317,7 +317,7 @@
    "ad_id": "120249502149190426",
    "theme": "PPL2",
    "spend": 24.53,
-   "impressions": 7445,
+   "impressions": 7446,
    "link_clicks": 86,
    "lpv": 61,
    "leads": 0,
@@ -350,14 +350,14 @@
   {
    "age": "25-34",
    "spend": 151.33,
-   "impressions": 43813,
+   "impressions": 43814,
    "link_clicks": 458,
    "lpv": 310
   },
   {
    "age": "35-44",
-   "spend": 168.44,
-   "impressions": 47662,
+   "spend": 168.45,
+   "impressions": 47663,
    "link_clicks": 567,
    "lpv": 381
   },
@@ -371,7 +371,7 @@
   {
    "age": "55-64",
    "spend": 285.7,
-   "impressions": 70143,
+   "impressions": 70144,
    "link_clicks": 914,
    "lpv": 642
   },
@@ -386,8 +386,8 @@
  "platforms": [
   {
    "platform": "Facebook",
-   "spend": 568.56,
-   "impressions": 144026,
+   "spend": 568.57,
+   "impressions": 144029,
    "link_clicks": 1861,
    "lpv": 1299
   },
@@ -411,5 +411,61 @@
   "label": "CPM médian Meta France, tous secteurs, nov. 2025 – oct. 2026",
   "source": "Superads",
   "url": "https://www.superads.ai/facebook-ads-costs/cpm/france"
+ },
+ "leads_campaign": {
+  "name": "UNPI69_P1_LEADS_CONVERSIONS",
+  "start": "2026-12-11",
+  "daily_budget": 230.0,
+  "daily": [
+   {
+    "date": "2026-12-12",
+    "spend": 337.92,
+    "impressions": 14362,
+    "link_clicks": 175,
+    "leads": 5
+   }
+  ],
+  "themes": [
+   {
+    "code": "PPL1",
+    "name": "Conseil syndical",
+    "spend": 73.49,
+    "impressions": 3715,
+    "link_clicks": 53,
+    "leads": 1
+   },
+   {
+    "code": "PPL2",
+    "name": "Nouveaux propriétaires",
+    "spend": 73.48,
+    "impressions": 3210,
+    "link_clicks": 43,
+    "leads": 1
+   },
+   {
+    "code": "PPL3",
+    "name": "Protection du patrimoine",
+    "spend": 73.48,
+    "impressions": 2801,
+    "link_clicks": 33,
+    "leads": 0
+   },
+   {
+    "code": "PPL4",
+    "name": "Rénovation énergétique",
+    "spend": 44.04,
+    "impressions": 1838,
+    "link_clicks": 17,
+    "leads": 1
+   },
+   {
+    "code": "PPL5",
+    "name": "Revenus locatifs",
+    "spend": 73.43,
+    "impressions": 2798,
+    "link_clicks": 29,
+    "leads": 2
+   }
+  ]
  }
 }

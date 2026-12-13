@@ -188,7 +188,7 @@ details.more>h2:first-of-type,details.more>.inner>h2:first-child{margin-top:32px
     <div class="card kpi"><div class="l">Clics sur le lien</div><div class="v" id="ov-clicks">—</div><div class="s" id="ov-ctr">—</div></div>
     <div class="card kpi" hidden><div class="l">CPM</div><div class="v" id="ov-cpm">—</div><div class="s" id="ov-cpm-s">—</div></div>
     <div class="card kpi"><div class="l">Leads reçus</div><div class="v" id="ov-leadsrx">—</div><div class="s" id="ov-leadsrx-s">—</div></div>
-    <div class="card kpi"><div class="l">Demandes d'adhésion</div><div class="v" id="ov-leads">—</div><div class="s">Objectif leads à partir du 30/11</div></div>
+    <div class="card kpi"><div class="l">Demandes Meta (J-1)</div><div class="v" id="ov-leads">—</div><div class="s" id="ov-leads-s">Campagne demandes lancée le 11/12</div></div>
   </div>
 
   <h2>Budget de la Phase 1</h2>
@@ -292,8 +292,22 @@ details.more>h2:first-of-type,details.more>.inner>h2:first-child{margin-top:32px
 <section class="pane" id="media">
   <div class="eyebrow">Data média</div>
   <h1>Performance Meta Ads</h1>
-  <p class="lead">Campagne UNPI69_P1_Trafic_LP. Choisissez une période : chiffres, graphiques et tableaux se mettent à jour ensemble. Google Ads s'ajoutera ici à partir du 3 décembre.</p>
+  <p class="lead">Deux campagnes : « visites des pages » du 18/11 au 11/12, puis « demandes d'adhésion » (formulaire Meta) depuis le 11/12. Le sélecteur de période porte sur la campagne visites.</p>
   <div class="fresh" id="md-fresh">—</div>
+  <div id="lc-block" hidden>
+  <h2 style="margin-top:8px">Campagne demandes d'adhésion</h2>
+  <div class="grid g4">
+    <div class="card kpi hl"><div class="l">Demandes reçues</div><div class="v" id="lc-leads">—</div><div class="s" id="lc-since">—</div></div>
+    <div class="card kpi"><div class="l">Coût par demande</div><div class="v" id="lc-cpl">—</div><div class="s">Dépense ÷ demandes</div></div>
+    <div class="card kpi"><div class="l">Dépense</div><div class="v" id="lc-spend">—</div><div class="s" id="lc-budget">—</div></div>
+    <div class="card kpi"><div class="l">Clics sur le lien</div><div class="v" id="lc-clicks">—</div><div class="s" id="lc-ctr">—</div></div>
+  </div>
+  <div class="card tw mt2"><table>
+    <thead><tr><th class="wrap">Thématique</th><th>Dépense</th><th>Clics</th><th>Demandes</th><th>Coût / demande</th></tr></thead>
+    <tbody id="tb-lc"></tbody>
+  </table><p class="note">Le formulaire s'ouvre dans Meta : ces annonces ne génèrent pas de visites de pages. Les premiers jours servent à l'apprentissage de l'algorithme.</p></div>
+  <h2>Campagne visites des pages (18/11 au 11/12)</h2>
+  </div>
   <div class="range" id="md-range" hidden>
     <label for="rg-from">Du</label><input type="date" id="rg-from">
     <label for="rg-to">au</label><input type="date" id="rg-to">
@@ -305,6 +319,7 @@ details.more>h2:first-of-type,details.more>.inner>h2:first-child{margin-top:32px
     </div>
     <div class="rinfo" id="rg-info"></div>
   </div>
+
 
   <div class="grid g5">
     <div class="card kpi"><div class="l">Dépense</div><div class="v" id="md-spend">—</div><div class="s" id="md-spend-s">—</div></div>
@@ -554,22 +569,32 @@ function totals(m){
 }
 
 function renderMeta(m){
-  const t=totals(m), b=m.budget;
+  const t=totals(m), b=m.budget, L=m.leads_campaign;
+  const lt=L?{spend:sum(L.daily,'spend'),impressions:sum(L.daily,'impressions'),link_clicks:sum(L.daily,'link_clicks'),leads:sum(L.daily,'leads')}:{spend:0,impressions:0,link_clicks:0,leads:0};
+  const allSpend=t.spend+lt.spend, allLeads=t.leads+lt.leads;
   const stamp='Données Meta au '+fmtStamp(m.updated_at);
   ['ov-fresh','md-fresh'].forEach(id=>set(id,stamp)); set('hdr-fresh','Mis à jour le '+fmtStamp(m.updated_at));
   const days=m.daily.length;
-  set('ov-spend',EUR(t.spend)); set('ov-spend-s',`depuis le ${dShort(dParse(m.launch_date))} · ${days} jours`);
+  set('ov-spend',EUR0(allSpend)); set('ov-spend-s',`depuis le ${dShort(dParse(m.launch_date))} · visites + demandes`);
   set('ov-lpv',INT(t.lpv)); set('ov-lpv-s','Coût par visite : '+EUR(t.cpv));
   set('ov-clicks',INT(t.link_clicks)); set('ov-ctr','Taux de clic : '+PCT(t.ctr));
   set('ov-cpm',EUR(t.cpm)); set('ov-cpm-s',`Moyenne France : ~${EUR0(m.benchmark.cpm_fr)}`);
-  set('ov-leads',INT(t.leads));
+  set('ov-leads',INT(allLeads)); if(allLeads) set('ov-leads-s','Coût par demande : '+EUR(lt.spend/Math.max(1,lt.leads)));
+  if(L){ $('lc-block').hidden=false;
+    set('lc-leads',INT(lt.leads)); set('lc-since',`depuis le ${dShort(dParse(L.start))}`);
+    set('lc-cpl',lt.leads?EUR(lt.spend/lt.leads):'—'); set('lc-spend',EUR(lt.spend)); set('lc-budget',`Budget : ${EUR0(L.daily_budget)} par jour`);
+    set('lc-clicks',INT(lt.link_clicks)); set('lc-ctr','Taux de clic : '+PCT(lt.link_clicks/lt.impressions*100));
+    const tb=$('tb-lc'); tb.innerHTML='';
+    L.themes.forEach(r=>tb.appendChild(row([{html:`<b>${r.code}</b> · ${r.name}`},EUR(r.spend),INT(r.link_clicks),INT(r.leads),r.leads?EUR(r.spend/r.leads):'—'])));
+  }
   // budget
-  const pct=t.spend/b.phase1_meta*100;
-  set('bud-l',`${EUR(t.spend)} dépensés sur ~${EUR0(b.phase1_meta)} prévus pour Meta en Phase 1`);
+  const pct=allSpend/b.phase1_meta*100;
+  set('bud-l',`${EUR(allSpend)} dépensés sur ~${EUR0(b.phase1_meta)} prévus pour Meta en Phase 1`);
   set('bud-r',DEC1(pct)+' %'); $('bud-bar').style.width=Math.max(1,pct)+'%';
   const last=dParse(m.daily[m.daily.length-1].date), end=dParse(b.end_date);
-  const left=Math.round((end-last)/864e5); const proj=t.spend+left*b.daily_total;
-  set('bud-note',`Budget quotidien actuel : ${EUR0(b.daily_total)} sur les 5 thématiques. À ce rythme, environ ${EUR0(Math.round(proj/100)*100)} seront dépensés au 31/12.`);
+  const lastAll=L&&L.daily.length?dParse(L.daily[L.daily.length-1].date):last;
+  const left=Math.round((end-lastAll)/864e5); const proj=allSpend+left*b.daily_total;
+  set('bud-note',`Budget quotidien actuel : ${EUR0(b.daily_total)} sur les 5 thématiques (campagne demandes). À ce rythme, environ ${EUR0(Math.round(proj/100)*100)} seront dépensés au 31/12.`);
   set('al-pace',`À ${EUR0(b.daily_total)} par jour, Meta dépensera environ ${EUR0(Math.round(proj/100)*100)} d'ici le 31/12, sur ~${EUR0(b.phase1_meta)} prévus. Le budget quotidien est à décider avec l'UNPI.`);
   // age alert
   const a65=m.ages.find(a=>a.age==='65+'), aT=sum(m.ages,'spend');
@@ -582,7 +607,7 @@ function renderMeta(m){
 
 function renderMedia(m){
   const t=totals(m), b=META.budget, pct=t.spend/b.phase1_meta*100;
-  set('md-spend',EUR(t.spend)); set('md-spend-s',`${DEC1(pct)} % du budget Meta Phase 1`);
+  set('md-spend',EUR(t.spend)); set('md-spend-s','Campagne visites des pages');
   set('md-impr',INT(t.impressions)); set('md-reach','Personnes touchées (max/jour) : '+INT(t.reach));
   set('md-clicks',INT(t.link_clicks)); set('md-cpc','Coût par clic : '+EUR(t.cpc)+' · '+PCT(t.ctr));
   set('md-lpv',INT(t.lpv)); set('md-cpv','Coût par visite : '+EUR(t.cpv));
