@@ -57,7 +57,7 @@ h2{font-size:19px;letter-spacing:-.01em;margin:64px 0 16px}
 .fresh{display:inline-flex;gap:6px;align-items:center;font-family:var(--mono);font-size:11px;color:var(--blue-dark);background:var(--blue-soft);border-radius:999px;padding:5px 12px;margin-bottom:32px}
 .fresh::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
 .grid{display:grid;gap:24px}
-.g5{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.g5{grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr))}
 .g4{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
 .g3{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
 .g2{grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr))}
@@ -180,6 +180,7 @@ details.more>h2:first-of-type,details.more>.inner>h2:first-child{margin-top:32px
     <div class="card kpi"><div class="l">Visites des pages</div><div class="v" id="ov-lpv">—</div><div class="s" id="ov-lpv-s">—</div></div>
     <div class="card kpi"><div class="l">Clics sur le lien</div><div class="v" id="ov-clicks">—</div><div class="s" id="ov-ctr">—</div></div>
     <div class="card kpi" hidden><div class="l">CPM</div><div class="v" id="ov-cpm">—</div><div class="s" id="ov-cpm-s">—</div></div>
+    <div class="card kpi"><div class="l">Leads reçus</div><div class="v" id="ov-leadsrx">—</div><div class="s" id="ov-leadsrx-s">—</div></div>
     <div class="card kpi"><div class="l">Demandes d'adhésion</div><div class="v" id="ov-leads">—</div><div class="s">Objectif leads à partir du 30/11</div></div>
   </div>
 
@@ -519,7 +520,13 @@ let META=null;
 async function boot(){
   try{ META=await (await fetch('data/meta.json',{cache:'no-store'})).json(); renderMeta(META);}catch(e){console.error(e);}
   try{ const g=await (await fetch('data/ga4.json',{cache:'no-store'})).json(); renderGA4Snapshot(g);}catch(e){console.error(e);}
+  try{ const L=await (await fetch('data/leads.json',{cache:'no-store'})).json(); renderLeads(L);}catch(e){console.error(e);}
   try{ const c=await (await fetch('data/creatives.json',{cache:'no-store'})).json(); renderCreas(META,c);}catch(e){console.error(e);}
+}
+
+function renderLeads(L){
+  set('ov-leadsrx',INT(L.total));
+  set('ov-leadsrx-s',L.by_source.map(x=>`${x.label} : ${INT(x.count)}`).join(' · '));
 }
 
 function totals(m){

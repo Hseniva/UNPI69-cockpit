@@ -1,0 +1,10 @@
+{
+  "updated_at": "2026-12-13T15:15+01:00",
+  "since": "2026-11-18",
+  "source": "Fichier LEAD UNPI (Google Sheets) — chiffres agrégés uniquement",
+  "total": 11,
+  "by_source": [
+    {"key": "meta_form", "label": "Formulaire Meta", "count": 6},
+    {"key": "site_direct", "label": "Adhésions site", "count": 5}
+  ]
+}
