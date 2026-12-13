@@ -187,8 +187,8 @@ details.more>h2:first-of-type,details.more>.inner>h2:first-child{margin-top:32px
     <div class="card kpi"><div class="l">Visites des pages</div><div class="v" id="ov-lpv">—</div><div class="s" id="ov-lpv-s">—</div></div>
     <div class="card kpi"><div class="l">Clics sur le lien</div><div class="v" id="ov-clicks">—</div><div class="s" id="ov-ctr">—</div></div>
     <div class="card kpi" hidden><div class="l">CPM</div><div class="v" id="ov-cpm">—</div><div class="s" id="ov-cpm-s">—</div></div>
-    <div class="card kpi"><div class="l">Leads reçus</div><div class="v" id="ov-leadsrx">—</div><div class="s" id="ov-leadsrx-s">—</div></div>
-    <div class="card kpi"><div class="l">Demandes Meta (J-1)</div><div class="v" id="ov-leads">—</div><div class="s" id="ov-leads-s">Campagne demandes lancée le 11/12</div></div>
+    <div class="card kpi"><div class="l">Leads de la campagne</div><div class="v" id="ov-leadsrx">—</div><div class="s"><span id="ov-leadsrx-s">Formulaire Meta, depuis le 11/12</span><br><span id="ov-leads-s"></span></div></div>
+    <div class="card kpi"><div class="l">Contacts hors campagne</div><div class="v" id="ov-contacts">—</div><div class="s" id="ov-contacts-s">Adhésions directes sur le site, autres canaux</div></div>
   </div>
 
   <h2>Budget de la Phase 1</h2>
@@ -559,8 +559,10 @@ async function boot(){
 }
 
 function renderLeads(L){
-  set('ov-leadsrx',INT(L.total));
-  set('ov-leadsrx-s',L.by_source.map(x=>`${x.label} : ${INT(x.count)}`).join(' · '));
+  // leads = campaign only (Meta instant form); site sign-ups come from other channels
+  const camp=L.by_source.filter(x=>x.key==='meta_form'), other=L.by_source.filter(x=>x.key!=='meta_form');
+  set('ov-leadsrx',INT(camp.reduce((a,x)=>a+x.count,0)));
+  set('ov-contacts',INT(other.reduce((a,x)=>a+x.count,0)));
 }
 
 function totals(m){
@@ -579,7 +581,7 @@ function renderMeta(m){
   set('ov-lpv',INT(t.lpv)); set('ov-lpv-s','Coût par visite : '+EUR(t.cpv));
   set('ov-clicks',INT(t.link_clicks)); set('ov-ctr','Taux de clic : '+PCT(t.ctr));
   set('ov-cpm',EUR(t.cpm)); set('ov-cpm-s',`Moyenne France : ~${EUR0(m.benchmark.cpm_fr)}`);
-  set('ov-leads',INT(allLeads)); if(allLeads) set('ov-leads-s','Coût par demande : '+EUR(lt.spend/Math.max(1,lt.leads)));
+  if(lt.leads) set('ov-leads-s','Coût par lead (Meta, J-1) : '+EUR(lt.spend/lt.leads));
   if(L){ $('lc-block').hidden=false;
     set('lc-leads',INT(lt.leads)); set('lc-since',`depuis le ${dShort(dParse(L.start))}`);
     set('lc-cpl',lt.leads?EUR(lt.spend/lt.leads):'—'); set('lc-spend',EUR(lt.spend)); set('lc-budget',`Budget : ${EUR0(L.daily_budget)} par jour`);
