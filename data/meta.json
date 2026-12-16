@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T06:39+01:00",
+ "updated_at": "2026-12-16T06:38+01:00",
  "source": "Meta Ads · compte UNPI 69 (act_997654456068162) · campagne UNPI69_P1_Trafic_LP",
  "launch_date": "2026-11-18",
  "objective": "Visites des pages (jusqu'au 30/11), puis demandes d'adhésion",
@@ -433,51 +433,58 @@
    },
    {
     "date": "2026-12-14",
-    "spend": 214.0,
-    "impressions": 8459,
+    "spend": 215.8,
+    "impressions": 8524,
     "link_clicks": 112,
     "leads": 2
+   },
+   {
+    "date": "2026-12-15",
+    "spend": 235.12,
+    "impressions": 9724,
+    "link_clicks": 120,
+    "leads": 1
    }
   ],
   "themes": [
    {
     "code": "PPL1",
     "name": "Conseil syndical",
-    "spend": 174.93,
-    "impressions": 8458,
-    "link_clicks": 122,
-    "leads": 3
+    "spend": 226.95,
+    "impressions": 11503,
+    "link_clicks": 154,
+    "leads": 4
    },
    {
     "code": "PPL2",
     "name": "Nouveaux propriétaires",
-    "spend": 187.46,
-    "impressions": 7455,
-    "link_clicks": 124,
+    "spend": 234.4,
+    "impressions": 9429,
+    "link_clicks": 152,
     "leads": 3
    },
    {
     "code": "PPL3",
     "name": "Protection du patrimoine",
-    "spend": 181.84,
-    "impressions": 6562,
-    "link_clicks": 89,
+    "spend": 235.18,
+    "impressions": 8273,
+    "link_clicks": 113,
     "leads": 0
    },
    {
     "code": "PPL4",
     "name": "Rénovation énergétique",
-    "spend": 115.3,
-    "impressions": 4396,
-    "link_clicks": 50,
+    "spend": 148.28,
+    "impressions": 5757,
+    "link_clicks": 65,
     "leads": 2
    },
    {
     "code": "PPL5",
     "name": "Revenus locatifs",
-    "spend": 183.54,
-    "impressions": 6630,
-    "link_clicks": 72,
+    "spend": 235.18,
+    "impressions": 8328,
+    "link_clicks": 93,
     "leads": 2
    }
   ]
