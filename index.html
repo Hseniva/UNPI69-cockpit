@@ -179,7 +179,7 @@ details.more>h2:first-of-type,details.more>.inner>h2:first-child{margin-top:32px
 <section class="pane on" id="overview">
   <div class="eyebrow">Vue d'ensemble</div>
   <h1>Campagne d'adhésion UNPI 69 Lyon Métropole</h1>
-  <p class="lead">Objectif 2026 : +300 adhérents. Meta Ads est en ligne depuis le 18 novembre ; Google Ads démarre le 3 décembre.</p>
+  <p class="lead">Objectif 2026 : +300 adhérents. Meta Ads est en ligne depuis le 18 novembre, Google Ads depuis le 3 décembre.</p>
   <div class="fresh" id="ov-fresh">—</div>
 
   <div class="grid g5">
@@ -201,7 +201,7 @@ details.more>h2:first-of-type,details.more>.inner>h2:first-child{margin-top:32px
   <h2>Points à discuter</h2>
   <div class="grid" style="gap:16px">
     <div class="alert warn"><span class="ic">€</span><div><b>Rythme de dépense trop lent pour la Phase 1</b><span id="al-pace">—</span></div></div>
-    <div class="alert warn"><span class="ic">≠</span><div><b>GA4 ne voit qu'une partie du trafic Meta</b>Sur 28 jours, GA4 compte 11 vues de la page PPL1 alors que Meta mesure 52 visites sur 2 jours. Hypothèse : GA4 ne compte que les visiteurs qui acceptent les cookies de mesure d'audience. À vérifier avant le passage en objectif leads.</div></div>
+    <div class="alert warn"><span class="ic">≠</span><div><b>GA4 ne voit qu'une partie du trafic Meta</b>Sur 28 jours, GA4 compte 11 vues de la page PPL1 alors que Meta mesure 52 visites sur 2 jours. Hypothèse : GA4 ne compte que les visiteurs qui acceptent les cookies de mesure d'audience. Point à vérifier avec le réglage des cookies.</div></div>
     <div class="alert info"><span class="ic">i</span><div><b>CPM bien en dessous du marché</b><span id="al-cpm">—</span></div></div>
   </div>
 
@@ -403,7 +403,7 @@ details.more>h2:first-of-type,details.more>.inner>h2:first-child{margin-top:32px
   <h1>Les annonces en ligne</h1>
   <p class="lead">L'annonce qui génère le plus de visites dans chaque thématique, classées par coût par visite. Visuels carrés tels que diffusés.</p>
   <div class="grid g5" id="crea-grid"></div>
-  <h2>Toutes les annonces en ligne <span class="note" id="crea-all-n" style="font-weight:400"></span></h2>
+  <h2>Toutes les annonces <span class="note" id="crea-all-n" style="font-weight:400"></span></h2>
   <p class="note">Mise à jour automatique chaque matin avec les données Meta : une nouvelle annonce apparaît ici dès qu'elle diffuse.</p>
   <div class="grid g5" id="crea-all"></div>
   <h2>Formats et prochaines créas</h2>
@@ -559,7 +559,9 @@ async function boot(){
 function renderLeads(L){
   // leads = campaign only (Meta instant form); site sign-ups come from other channels
   const camp=L.by_source.filter(x=>x.key==='meta_form'), other=L.by_source.filter(x=>x.key!=='meta_form');
-  set('ov-leadsrx',INT(camp.reduce((a,x)=>a+x.count,0)));
+  // campaign leads: live Meta count (refreshed daily) rather than the manual file
+  const LC=META&&META.leads_campaign;
+  set('ov-leadsrx',INT(LC?sum(LC.daily,'leads'):camp.reduce((a,x)=>a+x.count,0)));
   set('ov-contacts',INT(other.reduce((a,x)=>a+x.count,0)));
 }
 
@@ -636,7 +638,7 @@ function viewFor(f,t){
   const adsA=aggBy(S.ads.filter(r=>inRange(r,f,t)),'ad_id',r=>({ad_name:r.ad_name,theme:r.theme}));
   const adsV=adsA.map(a=>{const ref=m.ads.find(x=>x.ad_id===a.ad_id);return {...(ref||{}),...a,name:ref?ref.name:a.ad_name};}).filter(a=>a.impressions>0).sort((a,b)=>b.spend-a.spend);
   const ageOrder=['18-24','25-34','35-44','45-54','55-64','65+'];
-  const agesV=aggBy(S.ages.filter(r=>inRange(r,f,t)),'age').sort((a,b)=>ageOrder.indexOf(a.age)-ageOrder.indexOf(b.age));
+  const agesV=aggBy(S.ages.filter(r=>inRange(r,f,t)&&ageOrder.includes(r.age)),'age').sort((a,b)=>ageOrder.indexOf(a.age)-ageOrder.indexOf(b.age));
   const platV=aggBy(S.platforms.filter(r=>inRange(r,f,t)),'platform').filter(p=>p.impressions>0).sort((a,b)=>b.spend-a.spend);
   return {...m,daily:S.daily.filter(r=>inRange(r,f,t)),themes:themesV,ads:adsV,ages:agesV,platforms:platV};
 }
@@ -697,7 +699,7 @@ function drawDaily(m){
 }
 function drawAge(m){
   const el=$('ch-age'); el.querySelectorAll('svg').forEach(s=>s.remove());
-  const rows=m.ages, tot=sum(rows,'spend'), W=el.clientWidth||520, bh=26, gap=10, mg={l:52,r:110,t:6};
+  const rows=m.ages.filter(r=>r.age!=='Unknown'||r.spend>0), tot=sum(rows,'spend'), W=el.clientWidth||520, bh=26, gap=10, mg={l:52,r:110,t:6};
   const H=mg.t+rows.length*(bh+gap);
   const svg=d3.select(el).append('svg').attr('width','100%').attr('height',H).attr('viewBox',`0 0 ${W} ${H}`).attr('role','img').attr('aria-label','Dépense par tranche d’âge');
   const x=d3.scaleLinear().domain([0,d3.max(rows,r=>r.spend)]).range([0,W-mg.l-mg.r]);
@@ -717,21 +719,21 @@ function renderCreas(m,c){
     card.innerHTML=`<img alt="" loading="lazy"><div><span class="rank">#${i+1}</span> <span class="t"></span></div><div class="note h" style="margin:0"></div><dl><dt>Clics</dt><dd></dd><dt>Taux de clic</dt><dd></dd><dt>Visites</dt><dd></dd><dt>Coût / visite</dt><dd></dd><dt>CPM</dt><dd></dd></dl>`;
     card.querySelector('img').src=info.image||`assets/crea/${t.crea}.jpg`; card.querySelector('img').alt=`Visuel ${t.code} ${t.name}`;
     card.querySelector('.t').textContent=`${t.code} · ${t.name}`;
-    card.querySelector('.h').textContent=info.headline?`« ${info.headline} »`:'';
+    card.querySelector('.h').textContent=info.headline?`« ${[].concat(info.headline)[0]} »`:'';
     const dd=card.querySelectorAll('dd');
     [INT(t.link_clicks),PCT(t.link_clicks/t.impressions*100),INT(t.lpv),EUR(t.cpv),EUR(t.spend/t.impressions*1000)].forEach((v,k)=>dd[k].textContent=v);
     grid.appendChild(card);
   });
   // all live ads (refreshed automatically with the Meta data)
   const all=$('crea-all'); if(!all||!c.ads) return; all.replaceChildren();
-  set('crea-all-n',`${c.ads.length} annonces actives`);
+  set('crea-all-n',`${c.ads.length} annonces · campagne visites`);
   c.ads.forEach(a=>{
     const info=c[a.key]||{}, s=(m.ads||[]).find(x=>x.ad_id===a.ad_id)||{};
     const card=document.createElement('div'); card.className='card crea';
     card.innerHTML=`<img alt="" loading="lazy"><div class="t"></div><div class="note h" style="margin:0"></div><dl><dt>Dépense</dt><dd></dd><dt>Clics</dt><dd></dd><dt>Visites</dt><dd></dd><dt>Coût / visite</dt><dd></dd></dl>`;
     card.querySelector('img').src=info.image; card.querySelector('img').alt='Visuel '+a.name;
     card.querySelector('.t').textContent=a.name;
-    card.querySelector('.h').textContent=info.headline?`« ${info.headline} »`:'';
+    card.querySelector('.h').textContent=info.headline?`« ${[].concat(info.headline)[0]} »`:'';
     const dd=card.querySelectorAll('dd');
     [EUR(s.spend||0),INT(s.link_clicks||0),INT(s.lpv||0),s.lpv?EUR(s.spend/s.lpv):'—'].forEach((v,k)=>dd[k].textContent=v);
     all.appendChild(card);
