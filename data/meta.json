@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-16T06:38+01:00",
+ "updated_at": "2026-12-17T06:37+01:00",
  "source": "Meta Ads · compte UNPI 69 (act_997654456068162) · campagne UNPI69_P1_Trafic_LP",
  "launch_date": "2026-11-18",
  "objective": "Visites des pages (jusqu'au 30/11), puis demandes d'adhésion",
@@ -433,58 +433,65 @@
    },
    {
     "date": "2026-12-14",
-    "spend": 215.8,
-    "impressions": 8524,
+    "spend": 215.86,
+    "impressions": 8526,
     "link_clicks": 112,
     "leads": 2
    },
    {
     "date": "2026-12-15",
-    "spend": 235.12,
-    "impressions": 9724,
-    "link_clicks": 120,
+    "spend": 237.63,
+    "impressions": 9822,
+    "link_clicks": 121,
     "leads": 1
+   },
+   {
+    "date": "2026-12-16",
+    "spend": 237.25,
+    "impressions": 9761,
+    "link_clicks": 131,
+    "leads": 3
    }
   ],
   "themes": [
    {
     "code": "PPL1",
     "name": "Conseil syndical",
-    "spend": 226.95,
-    "impressions": 11503,
-    "link_clicks": 154,
+    "spend": 275.06,
+    "impressions": 14235,
+    "link_clicks": 179,
     "leads": 4
    },
    {
     "code": "PPL2",
     "name": "Nouveaux propriétaires",
-    "spend": 234.4,
-    "impressions": 9429,
-    "link_clicks": 152,
-    "leads": 3
+    "spend": 285.55,
+    "impressions": 11580,
+    "link_clicks": 187,
+    "leads": 5
    },
    {
     "code": "PPL3",
     "name": "Protection du patrimoine",
-    "spend": 235.18,
-    "impressions": 8273,
-    "link_clicks": 113,
-    "leads": 0
+    "spend": 287.75,
+    "impressions": 10072,
+    "link_clicks": 141,
+    "leads": 1
    },
    {
     "code": "PPL4",
     "name": "Rénovation énergétique",
-    "spend": 148.28,
-    "impressions": 5757,
-    "link_clicks": 65,
+    "spend": 179.51,
+    "impressions": 7030,
+    "link_clicks": 82,
     "leads": 2
    },
    {
     "code": "PPL5",
     "name": "Revenus locatifs",
-    "spend": 235.18,
-    "impressions": 8328,
-    "link_clicks": 93,
+    "spend": 291.94,
+    "impressions": 10234,
+    "link_clicks": 120,
     "leads": 2
    }
   ]
