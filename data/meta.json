@@ -1,11 +1,11 @@
 {
- "updated_at": "2026-12-17T06:37+01:00",
+ "updated_at": "2026-12-18T06:37+01:00",
  "source": "Meta Ads · compte UNPI 69 (act_997654456068162) · campagne UNPI69_P1_Trafic_LP",
  "launch_date": "2026-11-18",
  "objective": "Visites des pages (jusqu'au 30/11), puis demandes d'adhésion",
  "budget": {
   "phase1_meta": 7300,
-  "daily_total": 230.0,
+  "daily_total": 180.0,
   "end_date": "2026-12-31"
  },
  "daily": [
@@ -415,7 +415,7 @@
  "leads_campaign": {
   "name": "UNPI69_P1_LEADS_CONVERSIONS",
   "start": "2026-12-11",
-  "daily_budget": 230.0,
+  "daily_budget": 180.0,
   "daily": [
    {
     "date": "2026-12-12",
@@ -440,16 +440,23 @@
    },
    {
     "date": "2026-12-15",
-    "spend": 237.63,
-    "impressions": 9822,
+    "spend": 237.69,
+    "impressions": 9827,
     "link_clicks": 121,
     "leads": 1
    },
    {
     "date": "2026-12-16",
-    "spend": 237.25,
-    "impressions": 9761,
+    "spend": 238.67,
+    "impressions": 9829,
     "link_clicks": 131,
+    "leads": 3
+   },
+   {
+    "date": "2026-12-17",
+    "spend": 179.65,
+    "impressions": 7854,
+    "link_clicks": 97,
     "leads": 3
    }
   ],
@@ -457,41 +464,41 @@
    {
     "code": "PPL1",
     "name": "Conseil syndical",
-    "spend": 275.06,
-    "impressions": 14235,
-    "link_clicks": 179,
+    "spend": 312.64,
+    "impressions": 16624,
+    "link_clicks": 208,
     "leads": 4
    },
    {
     "code": "PPL2",
     "name": "Nouveaux propriétaires",
-    "spend": 285.55,
-    "impressions": 11580,
-    "link_clicks": 187,
+    "spend": 326.69,
+    "impressions": 13374,
+    "link_clicks": 213,
     "leads": 5
    },
    {
     "code": "PPL3",
     "name": "Protection du patrimoine",
-    "spend": 287.75,
-    "impressions": 10072,
-    "link_clicks": 141,
-    "leads": 1
+    "spend": 321.86,
+    "impressions": 11310,
+    "link_clicks": 155,
+    "leads": 2
    },
    {
     "code": "PPL4",
     "name": "Rénovation énergétique",
-    "spend": 179.51,
-    "impressions": 7030,
-    "link_clicks": 82,
-    "leads": 2
+    "spend": 208.2,
+    "impressions": 7910,
+    "link_clicks": 93,
+    "leads": 4
    },
    {
     "code": "PPL5",
     "name": "Revenus locatifs",
-    "spend": 291.94,
-    "impressions": 10234,
-    "link_clicks": 120,
+    "spend": 331.55,
+    "impressions": 11860,
+    "link_clicks": 137,
     "leads": 2
    }
   ]
