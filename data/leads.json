@@ -1,10 +1,23 @@
 {
-  "updated_at": "2026-12-13T15:15+01:00",
+  "updated_at": "2026-12-24T09:40+04:00",
   "since": "2026-11-18",
-  "source": "Fichier LEAD UNPI (Google Sheets) — chiffres agrégés uniquement",
-  "total": 11,
+  "source": "Fichier LEAD UNPI, commandes de la boutique et formulaires du site (GA4 generate_lead depuis le 23/12) — chiffres agrégés uniquement",
+  "total": 12,
   "by_source": [
-    {"key": "meta_form", "label": "Formulaire Meta", "count": 6},
-    {"key": "site_direct", "label": "Adhésions site", "count": 5}
+    {
+      "key": "meta_form",
+      "label": "Formulaire Meta",
+      "count": 6
+    },
+    {
+      "key": "site_direct",
+      "label": "Adhésions en ligne",
+      "count": 5
+    },
+    {
+      "key": "site_form",
+      "label": "Formulaires du site",
+      "count": 1
+    }
   ]
 }

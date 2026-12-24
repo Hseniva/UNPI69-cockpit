@@ -188,7 +188,7 @@ details.more>h2:first-of-type,details.more>.inner>h2:first-child{margin-top:32px
     <div class="card kpi"><div class="l">Clics sur le lien</div><div class="v" id="ov-clicks">—</div><div class="s" id="ov-ctr">—</div></div>
     <div class="card kpi" hidden><div class="l">CPM</div><div class="v" id="ov-cpm">—</div><div class="s" id="ov-cpm-s">—</div></div>
     <div class="card kpi"><div class="l">Leads de la campagne</div><div class="v" id="ov-leadsrx">—</div><div class="s"><span id="ov-leadsrx-s">Formulaire Meta, depuis le 11/12</span><br><span id="ov-leads-s"></span></div></div>
-    <div class="card kpi"><div class="l">Contacts hors campagne</div><div class="v" id="ov-contacts">—</div><div class="s" id="ov-contacts-s">Adhésions directes sur le site, autres canaux</div></div>
+    <div class="card kpi"><div class="l">Adhésions et demandes via le site</div><div class="v" id="ov-contacts">—</div><div class="s" id="ov-contacts-s">Adhésions directes sur le site, autres canaux</div></div>
   </div>
 
   <h2>Budget de la Phase 1</h2>
@@ -563,6 +563,7 @@ function renderLeads(L){
   const LC=META&&META.leads_campaign;
   set('ov-leadsrx',INT(LC?sum(LC.daily,'leads'):camp.reduce((a,x)=>a+x.count,0)));
   set('ov-contacts',INT(other.reduce((a,x)=>a+x.count,0)));
+  if(other.length) set('ov-contacts-s',other.map(x=>`${x.label} : ${INT(x.count)}`).join(' · '));
 }
 
 function totals(m){
