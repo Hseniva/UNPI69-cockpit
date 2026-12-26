@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-25T06:38+01:00",
+ "updated_at": "2026-12-26T06:37+01:00",
  "source": "Meta Ads · compte UNPI 69 (act_997654456068162) · campagne UNPI69_P1_Trafic_LP",
  "launch_date": "2026-11-18",
  "objective": "Visites des pages (jusqu'au 30/11), puis demandes d'adhésion",
@@ -503,27 +503,34 @@
    },
    {
     "date": "2026-12-24",
-    "spend": 166.32,
-    "impressions": 10023,
+    "spend": 167.6,
+    "impressions": 10067,
     "link_clicks": 118,
     "leads": 2
+   },
+   {
+    "date": "2026-12-25",
+    "spend": 173.05,
+    "impressions": 10995,
+    "link_clicks": 151,
+    "leads": 1
    }
   ],
   "themes": [
    {
     "code": "PPL1",
     "name": "Conseil syndical",
-    "spend": 664.75,
-    "impressions": 35800,
-    "link_clicks": 479,
-    "leads": 13
+    "spend": 717.92,
+    "impressions": 38474,
+    "link_clicks": 533,
+    "leads": 14
    },
    {
     "code": "PPL2",
     "name": "Nouveaux propriétaires",
-    "spend": 740.49,
-    "impressions": 33915,
-    "link_clicks": 509,
+    "spend": 792.4,
+    "impressions": 37639,
+    "link_clicks": 560,
     "leads": 10
    },
    {
@@ -537,9 +544,9 @@
    {
     "code": "PPL4",
     "name": "Rénovation énergétique",
-    "spend": 673.19,
-    "impressions": 28117,
-    "link_clicks": 320,
+    "spend": 742.44,
+    "impressions": 32758,
+    "link_clicks": 366,
     "leads": 13
    },
    {
